@@ -16,6 +16,7 @@ import androidx.fragment.app.FragmentManager;
 import androidx.fragment.app.FragmentTransaction;
 
 import org.buterblade.thehelperapp.databinding.ActivityMainBinding;
+import org.buterblade.thehelperapp.model.UserEntity;
 import org.buterblade.thehelperapp.navigation.HomeFragment;
 import org.buterblade.thehelperapp.navigation.ProfileFragment;
 import org.buterblade.thehelperapp.navigation.RequestFragment;
@@ -23,6 +24,12 @@ import org.jetbrains.annotations.NonBlocking;
 
 
 public class MainActivity extends AppCompatActivity {
+
+    private static UserEntity user;
+
+    public void init(UserEntity user) {
+        MainActivity.user = user;
+    }
 
     ActivityMainBinding binding;
 
@@ -65,7 +72,7 @@ public class MainActivity extends AppCompatActivity {
                 return true;
             }
             if(item.getItemId() == R.id.frame_profile) {
-                replaceFragment(new ProfileFragment());
+                replaceFragment(new ProfileFragment(user));
                 return true;
             }
 

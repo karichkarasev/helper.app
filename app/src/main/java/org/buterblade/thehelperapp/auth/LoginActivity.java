@@ -18,6 +18,15 @@ import androidx.appcompat.app.AppCompatActivity;
 
 import org.buterblade.thehelperapp.MainActivity;
 import org.buterblade.thehelperapp.R;
+import org.buterblade.thehelperapp.model.UserEntity;
+import org.buterblade.thehelperapp.retrofit.RetrofitService;
+import org.buterblade.thehelperapp.retrofit.UserEntityApi;
+
+import java.io.IOException;
+
+import retrofit2.Call;
+import retrofit2.Callback;
+import retrofit2.Response;
 
 public class LoginActivity extends AppCompatActivity {
 
@@ -25,6 +34,8 @@ public class LoginActivity extends AppCompatActivity {
     EditText passwordOutput;
     Button loginButton;
     Button registerLink;
+    RetrofitService retrofitService = new RetrofitService();
+    UserEntityApi userEntityApi = retrofitService.getRetrofit().create(UserEntityApi.class);
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -63,22 +74,34 @@ public class LoginActivity extends AppCompatActivity {
         String email = emailOutput.getText().toString();
         String password = passwordOutput.getText().toString();
 
-        if(email.isEmpty() || password.isEmpty()) {
-            showMessage("Заполните все поля!");
-            return;
-        }
-        if(!Patterns.EMAIL_ADDRESS.matcher(email).matches()) {
-            showMessage("Некорректная почта");
-            return;
-        }
-        if(email.equals("admin@email.com") && password.equals("admin")) {
-            showMessage("Вы зашли на свой аккаунт");
-            Intent intent = new Intent(
-                    this,
-                    MainActivity.class
-            );
-            startActivity(intent);
-        } else showMessage("Некорректные данные!");
+        UserEntity user = new UserEntity();
+        user.setEmail(email);
+        user.setPassword(password);
+
+        userEntityApi.login(user).enqueue(new Callback<UserEntity>() {
+            @Override
+            public void onResponse(Call<UserEntity> call, Response<UserEntity> response) {
+                if (response.isSuccessful()) {
+                    showMessage("Успешный вход");
+                    Intent intent = new Intent(
+                            LoginActivity.this,
+                            MainActivity.class
+                    );
+                    startActivity(intent);
+                } else {
+                    try {
+                        showMessage(response.errorBody().string());
+                    } catch (IOException e) {
+                        throw new RuntimeException(e);
+                    }
+                }
+            }
+            @Override
+            public void onFailure(Call<UserEntity> call, Throwable t) {
+                showMessage("Ошибка соединения");
+            }
+        });
+
         emailOutput.setText(null);
         passwordOutput.setText(null);
     }

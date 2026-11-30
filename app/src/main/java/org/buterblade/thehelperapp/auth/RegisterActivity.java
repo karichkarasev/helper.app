@@ -20,9 +20,11 @@ import org.buterblade.thehelperapp.retrofit.RetrofitService;
 import org.buterblade.thehelperapp.retrofit.UserEntityApi;
 import org.json.JSONObject;
 
+import java.io.IOException;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 
+import okhttp3.ResponseBody;
 import retrofit2.Call;
 import retrofit2.Callback;
 import retrofit2.Response;
@@ -80,50 +82,31 @@ public class RegisterActivity extends AppCompatActivity {
         String email = emailOutput.getText().toString().trim();
         String password = passwordOutput.getText().toString();
 
-        if (name.isEmpty() || email.isEmpty()
-                || password.isEmpty()) {
-            showMessage("Заполните все поля");
-            return;
-        }
-        if (!android.util.Patterns.EMAIL_ADDRESS
-                .matcher(email).matches()) {
-            showMessage("Некорректная почта");
-            return;
-        }
-        if (password.length() < 8) {
-            showMessage("Пароль должен содержать минимум 8 символов");
-            return;
-        }
-
-        UserEntity user = new UserEntity();
-        user.setFullName(name);
-        user.setEmail(email);
-        user.setPassword(password);
-
-        userEntityApi.save(user)
-                        .enqueue(new Callback<UserEntity>() {
-                            @Override
-                            public void onResponse(Call<UserEntity> call, Response<UserEntity> response) {
-                                if(response.isSuccessful()) {
-                                    showMessage("Успешная регистрация");
-                                    Intent intent = new Intent(
-                                            RegisterActivity.this,
-                                            MainActivity.class
-                                    );
-                                    startActivity(intent);
-                                } else if (response.code() == 409) {
-                                    try {
-                                        String errorBody = response.errorBody().string();
-                                        JSONObject jsonObject = new JSONObject(errorBody);
-                                        showMessage(jsonObject.getString("message"));
-                                    } catch (Exception e) {}
-                                    emailOutput.setText(null);
-                                }
-                            }
-                            @Override
-                            public void onFailure(Call<UserEntity> call, Throwable t) {showMessage("Ошибка соединения");}
-                        });
+        userEntityApi.register(name, email, password).enqueue(new Callback<ResponseBody>() {
+            @Override
+            public void onResponse(Call<ResponseBody> call, Response<ResponseBody> response) {
+                if (response.isSuccessful()) {
+                    showMessage(response.message());
+                    Intent intent = new Intent(
+                            RegisterActivity.this,
+                            MainActivity.class
+                    );
+                    startActivity(intent);
+                } else {
+                    try {
+                        showMessage(response.errorBody().string());
+                    } catch (IOException e) {
+                        throw new RuntimeException(e);
+                    }
+                }
+            }
+            @Override
+            public void onFailure(Call<ResponseBody> call, Throwable t) {
+                System.out.println(t.getMessage());
+            }
+        });
     }
+
     private void showMessage(String message) {
         Toast.makeText(this, message, LENGTH_SHORT).show();
     }
