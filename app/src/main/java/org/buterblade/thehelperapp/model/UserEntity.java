@@ -1,17 +1,25 @@
 package org.buterblade.thehelperapp.model;
 
-import java.time.Instant;
-import java.util.Date;
-
 public class UserEntity {
     private long id;
-    private String full_name;
+    private String username;
     private String email;
     private String phone;
     private String password;
+    private String role;
+    private String aboutMe;
+    private String interests;
 
-    public void setFullName(String full_name) {
-        this.full_name = full_name;
+    public long getId() {
+        return id;
+    }
+
+    public void setId(long id) {
+        this.id = id;
+    }
+
+    public void setUsername(String username) {
+        this.username = username;
     }
 
     public void setEmail(String email) {
@@ -26,4 +34,43 @@ public class UserEntity {
         this.password = password;
     }
 
+    public String getUsername() {
+        return username;
+    }
+
+    public String getEmail() {
+        return email;
+    }
+
+    public String getPhone() {
+        return phone;
+    }
+
+    public String getPassword() {
+        return password;
+    }
+
+    public String getRole() {
+        return role;
+    }
+
+    public void setRole(String role) {
+        this.role = role;
+    }
+
+    public String getAboutMe() {
+        return aboutMe;
+    }
+
+    public void setAboutMe(String aboutMe) {
+        this.aboutMe = aboutMe;
+    }
+
+    public String getInterests() {
+        return interests;
+    }
+
+    public void setInterests(String interests) {
+        this.interests = interests;
+    }
 }

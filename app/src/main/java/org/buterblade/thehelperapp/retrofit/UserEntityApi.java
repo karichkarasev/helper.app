@@ -10,7 +10,9 @@ import retrofit2.http.Body;
 import retrofit2.http.Field;
 import retrofit2.http.FormUrlEncoded;
 import retrofit2.http.GET;
+import retrofit2.http.PATCH;
 import retrofit2.http.POST;
+import retrofit2.http.Path;
 import retrofit2.http.Query;
 
 public interface UserEntityApi {
@@ -23,7 +25,13 @@ public interface UserEntityApi {
 
     @FormUrlEncoded
     @POST("/users/register")
-    Call<ResponseBody> register(@Field("full_name") String fullName,
+    Call<ResponseBody> register(@Field("username") String username,
                                 @Field("email") String email,
                                 @Field("password") String password);
+
+    @GET("/users/{email}")
+    Call<UserEntity> getUser(@Path("email") String email);
+
+    @PATCH("/users/update/{id}")
+    Call<UserEntity> updateUser(@Path("id") long id, @Body UserEntity user);
 }

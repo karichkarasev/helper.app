@@ -33,7 +33,7 @@
     <string name="categories_title">С чем вам помочь?</string>
     <string name="cat_products">Продукты</string>
     <string name="cat_medicines">Лекарства</string>
-    <string name="cat_animals">Животные</string>
+    <string name="cat_technology">Технологии</string>
     <string name="cat_help">Помощь</string>
     <string name="cat_escort">Сопровождение</string>
     <string name="cat_other">Другое</string>
@@ -60,4 +60,25 @@
     <string name="action_notifications">Уведомления</string>
     <string name="action_support">Поддержка</string>
     <string name="action_settings">Настройки</string>
+    <string name="action_logout">Выйти из аккаунта</string>
+    <string name="become_volunteer">Стать волонтёром</string>
+
+    <string name="label_what_help">С чем нужна помощь?</string>
+    <string name="label_what_to_do">Что нужно сделать?</string>
+    <string name="label_where_help">Где нужна помощь?</string>
+    <string name="label_when_help">Когда нужна помощь?</string>
+    <string name="asap">Как можно скорее</string>
+    <string name="choose_time">Выбрать время</string>
+    <string name="location_placeholder">Астана · выбрать на карте</string>
+    <string name="request_info_note">Заявку увидят волонтёры поблизости.\nДоговориться о деталях можно будет в чате.</string>
+
+    <string name="volunteer_form_title">Анкета волонтёра</string>
+    <string name="volunteer_form_desc">Расскажите немного о себе, чтобы мы могли доверять вам помощь другим людям.</string>
+    <string name="label_about_me">О себе</string>
+    <string name="hint_about_me">Почему вы хотите помогать?</string>
+    <string name="label_categories">Выберите категории помощи</string>
+    <string name="label_phone">Номер телефона</string>
+    <string name="submit_volunteer">Отправить заявку</string>
+    <string name="volunteer_success">Заявка отправлена! Мы свяжемся с вами.</string>
+    <string name="volunteer_error">Ошибка при отправке заявки.</string>
 </resources>

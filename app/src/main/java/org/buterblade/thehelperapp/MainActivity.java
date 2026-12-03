@@ -1,6 +1,5 @@
 package org.buterblade.thehelperapp;
 
-import android.graphics.Insets;
 import android.os.Bundle;
 import android.view.View;
 import android.view.WindowInsets;
@@ -8,9 +7,7 @@ import android.view.WindowInsets;
 import androidx.activity.EdgeToEdge;
 import androidx.annotation.NonNull;
 import androidx.appcompat.app.AppCompatActivity;
-import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowCompat;
-import androidx.core.view.WindowInsetsCompat;
 import androidx.fragment.app.Fragment;
 import androidx.fragment.app.FragmentManager;
 import androidx.fragment.app.FragmentTransaction;
@@ -18,19 +15,24 @@ import androidx.fragment.app.FragmentTransaction;
 import org.buterblade.thehelperapp.databinding.ActivityMainBinding;
 import org.buterblade.thehelperapp.model.UserEntity;
 import org.buterblade.thehelperapp.navigation.HomeFragment;
+import org.buterblade.thehelperapp.navigation.MyRequestsFragment;
 import org.buterblade.thehelperapp.navigation.ProfileFragment;
-import org.buterblade.thehelperapp.navigation.RequestFragment;
-import org.jetbrains.annotations.NonBlocking;
+import org.buterblade.thehelperapp.retrofit.RetrofitService;
+import org.buterblade.thehelperapp.retrofit.UserEntityApi;
+
+import retrofit2.Call;
+import retrofit2.Callback;
+import retrofit2.Response;
 
 
 public class MainActivity extends AppCompatActivity {
 
-    private static UserEntity user;
+    private static String email;
+    private UserEntity user;
 
-    public void init(UserEntity user) {
-        MainActivity.user = user;
+    public static void init(String email) {
+        MainActivity.email = email;
     }
-
     ActivityMainBinding binding;
 
     @Override
@@ -41,10 +43,9 @@ public class MainActivity extends AppCompatActivity {
         View decoreView = getWindow().getDecorView();
 
         decoreView.setOnApplyWindowInsetsListener(new View.OnApplyWindowInsetsListener() {
-
             @NonNull
             @Override
-            public WindowInsets onApplyWindowInsets(@NonNull View view, @NonNull WindowInsets windowInsets) {
+            public android.view.WindowInsets onApplyWindowInsets(@NonNull View view, @NonNull android.view.WindowInsets windowInsets) {
                 int left = windowInsets.getSystemWindowInsetLeft();
                 int top = windowInsets.getStableInsetTop();
                 int right = windowInsets.getStableInsetRight();
@@ -54,13 +55,29 @@ public class MainActivity extends AppCompatActivity {
                 return windowInsets.consumeSystemWindowInsets();
             }
         });
+
         binding = ActivityMainBinding.inflate(getLayoutInflater());
         setContentView(binding.getRoot());
         replaceFragment(new HomeFragment());
 
         WindowCompat.setDecorFitsSystemWindows(getWindow(), false);
-
         binding.bottomNavigationView.setBackground(null);
+
+        RetrofitService retrofitService = new RetrofitService();
+        UserEntityApi userEntityApi = retrofitService.getRetrofit().create(UserEntityApi.class);
+
+        userEntityApi.getUser(email).enqueue(new Callback<UserEntity>() {
+            @Override
+            public void onResponse(Call<UserEntity> call, Response<UserEntity> response) {
+                if (response.isSuccessful()) {
+                    user = response.body();
+                }
+            }
+            @Override
+            public void onFailure(Call<UserEntity> call, Throwable t) {
+                System.out.println("Ошибка загрузки аккаунта: " + t.getMessage());
+            }
+        });
 
         binding.bottomNavigationView.setOnItemSelectedListener(item -> {
             if(item.getItemId() == R.id.frame_home) {
@@ -68,16 +85,14 @@ public class MainActivity extends AppCompatActivity {
                 return true;
             }
             if(item.getItemId() == R.id.frame_request) {
-                replaceFragment(new RequestFragment());
+                // Теперь во вкладке "Заявки" открываем список заявок
+                replaceFragment(new MyRequestsFragment(user));
                 return true;
             }
             if(item.getItemId() == R.id.frame_profile) {
                 replaceFragment(new ProfileFragment(user));
                 return true;
             }
-
-
-
             return true;
         });
     }

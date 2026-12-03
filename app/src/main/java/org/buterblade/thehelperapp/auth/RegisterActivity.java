@@ -87,6 +87,7 @@ public class RegisterActivity extends AppCompatActivity {
             public void onResponse(Call<ResponseBody> call, Response<ResponseBody> response) {
                 if (response.isSuccessful()) {
                     showMessage(response.message());
+                    MainActivity.init(email);
                     Intent intent = new Intent(
                             RegisterActivity.this,
                             MainActivity.class

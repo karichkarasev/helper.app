@@ -12,7 +12,8 @@
         android:layout_width="match_parent"
         android:layout_height="0dp"
         android:fillViewport="true"
-        app:layout_constraintTop_toTopOf="parent">
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintBottom_toBottomOf="parent">
 
         <LinearLayout
             android:layout_width="match_parent"
@@ -22,7 +23,7 @@
 
             <TextView
                 android:layout_width="match_parent"
-                android:layout_height="match_parent"
+                android:layout_height="wrap_content"
                 android:fontFamily="sans-serif-black"
                 android:text="@string/profile_title"
                 android:textColor="@color/text_primary"
@@ -46,6 +47,7 @@
                     app:tint="@color/text_secondary" />
 
                 <TextView
+                    android:id="@+id/tv_user_name"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="16dp"
@@ -189,15 +191,16 @@
                 android:orientation="vertical">
 
                 <include android:id="@+id/item_history" layout="@layout/item_profile_action" />
+                <include android:id="@+id/item_become_volunteer" layout="@layout/item_profile_action" />
                 <include android:id="@+id/item_personal_data" layout="@layout/item_profile_action" />
                 <include android:id="@+id/item_notifications" layout="@layout/item_profile_action" />
                 <include android:id="@+id/item_support" layout="@layout/item_profile_action" />
                 <include android:id="@+id/item_settings" layout="@layout/item_profile_action" />
+                <include android:id="@+id/item_logout" layout="@layout/item_profile_action" />
 
             </LinearLayout>
 
         </LinearLayout>
     </ScrollView>
-
 
 </androidx.constraintlayout.widget.ConstraintLayout>

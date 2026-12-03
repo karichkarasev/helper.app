@@ -1,9 +1,9 @@
 package org.buterblade.thehelperapp.auth;
 
-import static android.os.Build.VERSION_CODES_FULL.R;
 import static android.widget.Toast.LENGTH_SHORT;
 
 import android.content.Intent;
+import android.content.SharedPreferences;
 import android.os.Bundle;
 import android.util.Patterns;
 import android.view.View;
@@ -24,6 +24,7 @@ import org.buterblade.thehelperapp.retrofit.UserEntityApi;
 
 import java.io.IOException;
 
+import okhttp3.ResponseBody;
 import retrofit2.Call;
 import retrofit2.Callback;
 import retrofit2.Response;
@@ -83,6 +84,7 @@ public class LoginActivity extends AppCompatActivity {
             public void onResponse(Call<UserEntity> call, Response<UserEntity> response) {
                 if (response.isSuccessful()) {
                     showMessage("Успешный вход");
+                    MainActivity.init(email);
                     Intent intent = new Intent(
                             LoginActivity.this,
                             MainActivity.class

@@ -2,7 +2,6 @@ package org.buterblade.thehelperapp.retrofit;
 
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
-import com.google.gson.Strictness;
 
 import retrofit2.Retrofit;
 import retrofit2.converter.gson.GsonConverterFactory;
@@ -14,15 +13,18 @@ public class RetrofitService {
     public RetrofitService() {
         initRetrofit();
     }
+
     private void initRetrofit() {
         Gson gson = new GsonBuilder()
-                .setStrictness(Strictness.LENIENT)
+                .setLenient()
                 .create();
+
         retrofit = new Retrofit.Builder()
-                .baseUrl("http://192.168.0.7:8080")
+                .baseUrl("http://192.168.37.55:8080")
                 .addConverterFactory(GsonConverterFactory.create(gson))
                 .build();
     }
+
     public Retrofit getRetrofit() {
         return retrofit;
     }
