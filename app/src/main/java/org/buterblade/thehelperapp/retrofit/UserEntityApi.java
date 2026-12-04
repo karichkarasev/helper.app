@@ -25,7 +25,9 @@ public interface UserEntityApi {
 
     @FormUrlEncoded
     @POST("/users/register")
-    Call<ResponseBody> register(@Field("username") String username,
+    Call<ResponseBody> register(@Field("first_name") String firstName,
+                                @Field("second_name") String secondName,
+                                @Field("username") String username,
                                 @Field("email") String email,
                                 @Field("password") String password);
 

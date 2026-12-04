@@ -31,8 +31,10 @@ public class ProfileFragment extends Fragment {
         View view = inflater.inflate(R.layout.fragment_client_profile, container, false);
 
         if (user != null) {
+            TextView tvFullName = view.findViewById(R.id.tv_full_name);
             TextView tvUserName = view.findViewById(R.id.tv_user_name);
-            tvUserName.setText(user.getUsername());
+            tvFullName.setText(String.format("%s %s", user.getFirstName(), user.getSecondName()));
+            tvUserName.setText(String.format("@%s", user.getUsername()));
         }
 
         setupActionItem(view.findViewById(R.id.item_history), R.drawable.ic_clipboard, R.string.action_history);
@@ -45,7 +47,6 @@ public class ProfileFragment extends Fragment {
 
         view.findViewById(R.id.item_become_volunteer).setOnClickListener(v -> {
             FragmentTransaction transaction = getParentFragmentManager().beginTransaction();
-            // Передаем текущего пользователя в форму
             transaction.replace(R.id.frame_layout, new VolunteerFormFragment(user));
             transaction.addToBackStack(null);
             transaction.commit();

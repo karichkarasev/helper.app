@@ -10,6 +10,7 @@ import retrofit2.http.DELETE;
 import retrofit2.http.GET;
 import retrofit2.http.PATCH;
 import retrofit2.http.POST;
+import retrofit2.http.PUT;
 import retrofit2.http.Path;
 import retrofit2.http.Query;
 
@@ -26,6 +27,6 @@ public interface RequestApi {
     @DELETE("/requests/delete/{id}")
     Call<Void> delete(@Path("id") long id);
 
-    @PATCH("/requests/edit/status/{id}")
+    @PUT("/requests/edit/status/{id}")
     Call<Void> updateStatus(@Path("id") long id, @Query("status") String status);
 }

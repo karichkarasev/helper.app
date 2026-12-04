@@ -130,8 +130,10 @@ public class MyRequestsFragment extends Fragment implements RequestsAdapter.OnRe
 
     @Override
     public void onChangeStatus(Request request) {
-        String newStatus = request.getStatus().equals("OPEN") ? "CLOSED" : "OPEN";
-        String message = newStatus.equals("CLOSED") ? "Закрыть заявку?" : "Открыть заявку снова?";
+        String currentStatus = request.getStatus();
+        boolean isOpen = currentStatus == null || currentStatus.equalsIgnoreCase("OPEN") || currentStatus.equalsIgnoreCase("ОТКРЫТА") || currentStatus.equalsIgnoreCase("Открыто");
+        String newStatus = isOpen ? "ЗАКРЫТА" : "ОТКРЫТА";
+        String message = newStatus.equals("ЗАКРЫТА") ? "Закрыть заявку?" : "Открыть заявку снова?";
 
         new AlertDialog.Builder(requireContext())
                 .setTitle("Смена статуса")

@@ -20,7 +20,7 @@ public class RetrofitService {
                 .create();
 
         retrofit = new Retrofit.Builder()
-                .baseUrl("http://192.168.37.55:8080")
+                .baseUrl("http://192.168.8.88:8080")
                 .addConverterFactory(GsonConverterFactory.create(gson))
                 .build();
     }

@@ -3,6 +3,10 @@ package org.buterblade.thehelperapp.model;
 public class UserEntity {
     private long id;
     private String username;
+
+    private String firstName;
+
+    private String secondName;
     private String email;
     private String phone;
     private String password;
@@ -32,6 +36,22 @@ public class UserEntity {
 
     public void setPassword(String password) {
         this.password = password;
+    }
+
+    public String getFirstName() {
+        return firstName;
+    }
+
+    public void setFirstName(String firstName) {
+        this.firstName = firstName;
+    }
+
+    public String getSecondName() {
+        return secondName;
+    }
+
+    public void setSecondName(String secondName) {
+        this.secondName = secondName;
     }
 
     public String getUsername() {

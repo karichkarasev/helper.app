@@ -16,8 +16,12 @@
     <string name="register_title">Регистрация</string>
     <string name="register_subtitle">Станьте частью нашего сообщества!</string>
     <string name="register_card_title">Создать аккаунт</string>
-    <string name="name_label">Имя и фамилия</string>
-    <string name="name_hint">Как вас зовут?</string>
+    <string name="username_label">Имя пользователя</string>
+    <string name="username_hint">Создайте себе имя пользователя</string>
+    <string name="firstName_label">Ваше имя</string>
+    <string name="firstName_hint">Имя</string>
+    <string name="secondName_label">Ваша фамилия</string>
+    <string name="secondName_hint">Фамилия</string>
     <string name="password_register_hint">Придумайте пароль</string>
     <string name="password_requirement">Не менее 8 символов, включая буквы и цифры</string>
     <string name="terms_accept">Принимаю условия использования и политику конфиденциальности</string>
@@ -48,7 +52,8 @@
     <string name="publish_request">Опубликовать заявку</string>
 
     <string name="profile_title">Мой профиль</string>
-    <string name="user_name_default">Пользователь</string>
+    <string name="user_name_default">\@Пользователь</string>
+    <string name="full_name_default">Имя Фамилия</string>
     <string name="user_role_client">Клиент</string>
     <string name="stats_tasks">Задания</string>
     <string name="stats_hours">Часы</string>

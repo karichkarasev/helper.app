@@ -119,10 +119,12 @@ public class HomeFragment extends Fragment implements RequestsAdapter.OnRequestA
 
     @Override
     public void onChangeStatus(Request request) {
-        String newStatus = request.getStatus().equals("OPEN") ? "CLOSED" : "OPEN";
+        String currentStatus = request.getStatus();
+        boolean isOpen = currentStatus == null || currentStatus.equalsIgnoreCase("OPEN") || currentStatus.equalsIgnoreCase("ОТКРЫТА") || currentStatus.equalsIgnoreCase("Открыто");
+        String newStatus = isOpen ? "ЗАКРЫТА" : "ОТКРЫТА";
         new AlertDialog.Builder(requireContext())
                 .setTitle("Смена статуса")
-                .setMessage("Изменить статус на " + (newStatus.equals("CLOSED") ? "Закрыто" : "Открыто") + "?")
+                .setMessage("Изменить статус на " + (newStatus.equals("ЗАКРЫТА") ? "Закрыто" : "Открыто") + "?")
                 .setPositiveButton("Да", (dialog, which) -> updateStatus(request, newStatus))
                 .setNegativeButton("Нет", null)
                 .show();

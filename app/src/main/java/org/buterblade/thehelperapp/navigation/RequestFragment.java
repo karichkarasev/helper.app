@@ -33,8 +33,8 @@ import retrofit2.Response;
 public class RequestFragment extends Fragment {
 
     private UserEntity user;
-    private int selectedCategoryId = 1; // Default to first category
-    private int selectedMinutes = 30; // Default time
+    private int selectedCategoryId = 1;
+    private int selectedMinutes = 30;
     
     private EditText etTitle;
     private EditText etDescription;
@@ -182,7 +182,7 @@ public class RequestFragment extends Fragment {
         request.setLatitude(selectedLat);
         request.setLongitude(selectedLng);
         request.setEstimated_minutes(selectedMinutes);
-        request.setStatus("OPEN");
+        request.setStatus("ОТКРЫТА");
         request.setCreated_at(new Date());
 
         RetrofitService retrofitService = new RetrofitService();

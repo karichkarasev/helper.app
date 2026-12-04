@@ -38,7 +38,7 @@ dependencies {
     implementation("com.squareup.retrofit2:retrofit:2.9.0")
     implementation("com.squareup.retrofit2:converter-gson:2.9.0")
     implementation("com.google.android.gms:play-services-location:21.3.0")
-    implementation(libs.play.services.maps)
+    implementation("org.osmdroid:osmdroid-android:6.1.18")
     implementation(libs.appcompat)
     implementation(libs.legacy.support.v4)
     implementation(libs.material)

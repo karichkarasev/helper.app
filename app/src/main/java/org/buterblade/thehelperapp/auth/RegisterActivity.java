@@ -15,14 +15,10 @@ import androidx.appcompat.app.AppCompatActivity;
 
 import org.buterblade.thehelperapp.MainActivity;
 import org.buterblade.thehelperapp.R;
-import org.buterblade.thehelperapp.model.UserEntity;
 import org.buterblade.thehelperapp.retrofit.RetrofitService;
 import org.buterblade.thehelperapp.retrofit.UserEntityApi;
-import org.json.JSONObject;
 
 import java.io.IOException;
-import java.util.logging.Level;
-import java.util.logging.Logger;
 
 import okhttp3.ResponseBody;
 import retrofit2.Call;
@@ -31,7 +27,9 @@ import retrofit2.Response;
 
 public class RegisterActivity extends AppCompatActivity {
 
-    EditText nameOutput;
+    EditText usernameOutput;
+    EditText firstNameOutput;
+    EditText secondNameOutput;
     EditText emailOutput;
     EditText passwordOutput;
     Button registerButton;
@@ -47,7 +45,6 @@ public class RegisterActivity extends AppCompatActivity {
         View decoreView = getWindow().getDecorView();
 
         decoreView.setOnApplyWindowInsetsListener(new View.OnApplyWindowInsetsListener() {
-
             @NonNull
             @Override
             public WindowInsets onApplyWindowInsets(@NonNull View view, @NonNull WindowInsets windowInsets) {
@@ -61,7 +58,9 @@ public class RegisterActivity extends AppCompatActivity {
             }
         });
 
-        nameOutput = findViewById(R.id.rg_name);
+        usernameOutput = findViewById(R.id.rg_username);
+        firstNameOutput = findViewById(R.id.rg_firstName);
+        secondNameOutput = findViewById(R.id.rg_secondName);
         emailOutput = findViewById(R.id.rg_email);
         passwordOutput = findViewById(R.id.rg_password);
 
@@ -76,34 +75,43 @@ public class RegisterActivity extends AppCompatActivity {
         });
         registerButton.setOnClickListener(v -> registerUser());
     }
-    private void registerUser() {
 
-        String name = nameOutput.getText().toString().trim();
+    private void registerUser() {
+        String username = usernameOutput.getText().toString().trim();
+        String firstName = firstNameOutput.getText().toString().trim();
+        String secondName = secondNameOutput.getText().toString().trim();
         String email = emailOutput.getText().toString().trim();
         String password = passwordOutput.getText().toString();
 
-        userEntityApi.register(name, email, password).enqueue(new Callback<ResponseBody>() {
+        if (username.isEmpty() || firstName.isEmpty() || secondName.isEmpty() || email.isEmpty() || password.isEmpty()) {
+            Toast.makeText(this, "Пожалуйста, заполните все поля", LENGTH_SHORT).show();
+            return;
+        }
+
+        userEntityApi.register(firstName, secondName, username, email, password).enqueue(new Callback<ResponseBody>() {
             @Override
             public void onResponse(Call<ResponseBody> call, Response<ResponseBody> response) {
                 if (response.isSuccessful()) {
-                    showMessage(response.message());
+                    showMessage("Регистрация успешна!");
                     MainActivity.init(email);
                     Intent intent = new Intent(
                             RegisterActivity.this,
                             MainActivity.class
                     );
                     startActivity(intent);
+                    finish();
                 } else {
                     try {
-                        showMessage(response.errorBody().string());
+                        String errorBody = response.errorBody() != null ? response.errorBody().string() : "Ошибка регистрации";
+                        showMessage(errorBody);
                     } catch (IOException e) {
-                        throw new RuntimeException(e);
+                        showMessage("Ошибка обработки ответа");
                     }
                 }
             }
             @Override
             public void onFailure(Call<ResponseBody> call, Throwable t) {
-                System.out.println(t.getMessage());
+                showMessage("Ошибка сети: " + t.getMessage());
             }
         });
     }
@@ -111,5 +119,4 @@ public class RegisterActivity extends AppCompatActivity {
     private void showMessage(String message) {
         Toast.makeText(this, message, LENGTH_SHORT).show();
     }
-
 }
