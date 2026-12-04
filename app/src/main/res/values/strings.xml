@@ -42,7 +42,7 @@
     <string name="cat_escort">Сопровождение</string>
     <string name="cat_other">Другое</string>
     <string name="nav_main">Главная</string>
-    <string name="nav_requests">Заявки</string>
+    <string name="nav_requests">Задания</string>
     <string name="nav_profile">Профиль</string>
 
     <string name="create_request_title">Создать заявку</string>
@@ -55,6 +55,7 @@
     <string name="user_name_default">\@Пользователь</string>
     <string name="full_name_default">Имя Фамилия</string>
     <string name="user_role_client">Клиент</string>
+    <string name="user_role_volunteer">Волонтёр</string>
     <string name="stats_tasks">Задания</string>
     <string name="stats_hours">Часы</string>
     <string name="stats_orgs">Организации</string>

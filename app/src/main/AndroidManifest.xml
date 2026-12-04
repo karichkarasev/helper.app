@@ -18,10 +18,6 @@
         android:theme="@style/Theme.TheHelperApp"
         android:usesCleartextTraffic="true">
 
-        <meta-data
-            android:name="com.google.android.geo.API_KEY"
-            android:value="AIzaSyDn0Xv5SbFhwySeiy4F-klUdZsbZUUrXL8" />
-
         <activity
             android:name=".MainActivity"
             android:exported="false"/>

@@ -25,7 +25,7 @@ public interface UserEntityApi {
 
     @FormUrlEncoded
     @POST("/users/register")
-    Call<ResponseBody> register(@Field("first_name") String firstName,
+    Call<ResponseBody> registerUser(@Field("first_name") String firstName,
                                 @Field("second_name") String secondName,
                                 @Field("username") String username,
                                 @Field("email") String email,
@@ -36,4 +36,17 @@ public interface UserEntityApi {
 
     @PATCH("/users/update/{id}")
     Call<UserEntity> updateUser(@Path("id") long id, @Body UserEntity user);
+
+    @FormUrlEncoded
+    @POST("/volunteers/register")
+    Call<ResponseBody> registerVolunteer(@Field("is_available") boolean isAvailable,
+                                         @Field("skills") String skills,
+                                         @Field("user_id") Long id,
+                                         @Field("completed_tasks") int completedTasksCount);
+
+    @GET("/volunteers/available/{id}")
+    Call<Boolean> isVolunteerAvailable(@Path("id") long id);
+
+    @GET("/volunteers/skills/{id}")
+    Call<List<String>> getVolunteerSkills(@Path("id") long id);
 }

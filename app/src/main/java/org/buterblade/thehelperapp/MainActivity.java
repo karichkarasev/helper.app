@@ -2,7 +2,6 @@ package org.buterblade.thehelperapp;
 
 import android.os.Bundle;
 import android.view.View;
-import android.view.WindowInsets;
 
 import androidx.activity.EdgeToEdge;
 import androidx.annotation.NonNull;
@@ -17,6 +16,9 @@ import org.buterblade.thehelperapp.model.UserEntity;
 import org.buterblade.thehelperapp.navigation.HomeFragment;
 import org.buterblade.thehelperapp.navigation.MyRequestsFragment;
 import org.buterblade.thehelperapp.navigation.ProfileFragment;
+import org.buterblade.thehelperapp.navigation.volunteer.VolunteerHomeFragment;
+import org.buterblade.thehelperapp.navigation.volunteer.VolunteerProfileFragment;
+import org.buterblade.thehelperapp.navigation.volunteer.VolunteerTasksFragment;
 import org.buterblade.thehelperapp.retrofit.RetrofitService;
 import org.buterblade.thehelperapp.retrofit.UserEntityApi;
 
@@ -29,6 +31,7 @@ public class MainActivity extends AppCompatActivity {
 
     private static String email;
     private UserEntity user;
+    private boolean isVolunteer = false;
 
     public static void init(String email) {
         MainActivity.email = email;
@@ -69,8 +72,9 @@ public class MainActivity extends AppCompatActivity {
         userEntityApi.getUser(email).enqueue(new Callback<UserEntity>() {
             @Override
             public void onResponse(Call<UserEntity> call, Response<UserEntity> response) {
-                if (response.isSuccessful()) {
+                if (response.isSuccessful() && response.body() != null) {
                     user = response.body();
+                    checkVolunteerStatus(userEntityApi, user.getId());
                 }
             }
             @Override
@@ -81,19 +85,34 @@ public class MainActivity extends AppCompatActivity {
 
         binding.bottomNavigationView.setOnItemSelectedListener(item -> {
             if(item.getItemId() == R.id.frame_home) {
-                replaceFragment(new HomeFragment());
+                replaceFragment(isVolunteer ? new VolunteerHomeFragment(user) : new HomeFragment(user));
                 return true;
             }
             if(item.getItemId() == R.id.frame_request) {
-                // Теперь во вкладке "Заявки" открываем список заявок
-                replaceFragment(new MyRequestsFragment(user));
+                replaceFragment(isVolunteer ? new VolunteerTasksFragment(user) : new MyRequestsFragment(user));
                 return true;
             }
             if(item.getItemId() == R.id.frame_profile) {
-                replaceFragment(new ProfileFragment(user));
+                replaceFragment(isVolunteer ? new VolunteerProfileFragment(user) : new ProfileFragment(user));
                 return true;
             }
             return true;
+        });
+    }
+
+    private void checkVolunteerStatus(UserEntityApi userApi, long userId) {
+        userApi.isVolunteerAvailable(userId).enqueue(new Callback<Boolean>() {
+            @Override
+            public void onResponse(Call<Boolean> call, Response<Boolean> response) {
+                isVolunteer = response.isSuccessful() && response.body() != null && response.body();
+                replaceFragment(isVolunteer ? new VolunteerHomeFragment(user) : new HomeFragment(user));
+            }
+
+            @Override
+            public void onFailure(Call<Boolean> call, Throwable t) {
+                isVolunteer = false;
+                replaceFragment(new HomeFragment(user));
+            }
         });
     }
 

@@ -88,7 +88,7 @@ public class RegisterActivity extends AppCompatActivity {
             return;
         }
 
-        userEntityApi.register(firstName, secondName, username, email, password).enqueue(new Callback<ResponseBody>() {
+        userEntityApi.registerUser(firstName, secondName, username, email, password).enqueue(new Callback<ResponseBody>() {
             @Override
             public void onResponse(Call<ResponseBody> call, Response<ResponseBody> response) {
                 if (response.isSuccessful()) {

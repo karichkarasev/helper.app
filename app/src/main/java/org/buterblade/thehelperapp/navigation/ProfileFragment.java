@@ -16,6 +16,7 @@ import android.widget.Toast;
 import org.buterblade.thehelperapp.R;
 import org.buterblade.thehelperapp.auth.LoginActivity;
 import org.buterblade.thehelperapp.model.UserEntity;
+import org.buterblade.thehelperapp.navigation.volunteer.VolunteerFormFragment;
 
 public class ProfileFragment extends Fragment {
 

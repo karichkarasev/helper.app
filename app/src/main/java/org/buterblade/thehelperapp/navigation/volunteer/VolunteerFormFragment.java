@@ -1,4 +1,4 @@
-package org.buterblade.thehelperapp.navigation;
+package org.buterblade.thehelperapp.navigation.volunteer;
 
 import android.os.Bundle;
 import android.view.LayoutInflater;
@@ -22,6 +22,7 @@ import org.buterblade.thehelperapp.retrofit.UserEntityApi;
 import java.util.ArrayList;
 import java.util.List;
 
+import okhttp3.ResponseBody;
 import retrofit2.Call;
 import retrofit2.Callback;
 import retrofit2.Response;
@@ -61,24 +62,21 @@ public class VolunteerFormFragment extends Fragment {
 
             if (user != null) {
                 user.setPhone(phone);
-                user.setAboutMe(aboutMe);
-                user.setInterests(String.join(", ", selectedCategories));
-                user.setRole("VOLUNTEER");
 
-                sendDataToServer(user);
+                sendDataToServer(user, selectedCategories);
             }
         });
 
         return view;
     }
 
-    private void sendDataToServer(UserEntity user) {
+    private void sendDataToServer(UserEntity user, List<String> selectedCategories) {
         RetrofitService retrofitService = new RetrofitService();
         UserEntityApi userEntityApi = retrofitService.getRetrofit().create(UserEntityApi.class);
-
-        userEntityApi.updateUser(user.getId(), user).enqueue(new Callback<UserEntity>() {
+        String skills = String.join(" ", selectedCategories);
+        userEntityApi.registerVolunteer(true, skills, user.getId(), 0).enqueue(new Callback<ResponseBody>() {
             @Override
-            public void onResponse(Call<UserEntity> call, Response<UserEntity> response) {
+            public void onResponse(Call<ResponseBody> call, Response<ResponseBody> response) {
                 if (response.isSuccessful()) {
                     Toast.makeText(getContext(), R.string.volunteer_success, Toast.LENGTH_LONG).show();
                     if (getActivity() != null) {
@@ -88,9 +86,8 @@ public class VolunteerFormFragment extends Fragment {
                     Toast.makeText(getContext(), R.string.volunteer_error, Toast.LENGTH_SHORT).show();
                 }
             }
-
             @Override
-            public void onFailure(Call<UserEntity> call, Throwable t) {
+            public void onFailure(Call<ResponseBody> call, Throwable t) {
                 Toast.makeText(getContext(), R.string.volunteer_error, Toast.LENGTH_SHORT).show();
             }
         });
