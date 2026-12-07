@@ -28,6 +28,7 @@ import org.buterblade.thehelperapp.retrofit.RetrofitService;
 import java.util.ArrayList;
 import java.util.List;
 
+import okhttp3.ResponseBody;
 import retrofit2.Call;
 import retrofit2.Callback;
 import retrofit2.Response;
@@ -137,8 +138,11 @@ public class VolunteerHomeFragment extends Fragment implements VolunteerRequests
             if (isInProgress && activeTask == null) {
                 activeTask = r;
             }
-            if (selectedCategoryFilter == -1 || r.getCategory_id() == selectedCategoryFilter) {
-                filtered.add(r);
+            boolean isOpen = status == null || status.equalsIgnoreCase("OPEN") || status.equalsIgnoreCase("ОТКРЫТА") || status.equalsIgnoreCase("Открыто");
+            if (isOpen) {
+                if (selectedCategoryFilter == -1 || r.getCategory_id() == selectedCategoryFilter) {
+                    filtered.add(r);
+                }
             }
         }
 
@@ -176,23 +180,44 @@ public class VolunteerHomeFragment extends Fragment implements VolunteerRequests
     }
 
     private void acceptTask(Request request) {
+        if (user == null) {
+            Toast.makeText(getContext(), "Ошибка: пользователь не найден", Toast.LENGTH_SHORT).show();
+            return;
+        }
+
         RetrofitService retrofitService = new RetrofitService();
         RequestApi requestApi = retrofitService.getRetrofit().create(RequestApi.class);
 
-        requestApi.updateStatus(request.getId(), "В ПРОЦЕССЕ").enqueue(new Callback<Void>() {
+        requestApi.volunteerResponse(user.getId(), request.getId()).enqueue(new Callback<ResponseBody>() {
             @Override
-            public void onResponse(Call<Void> call, Response<Void> response) {
+            public void onResponse(Call<ResponseBody> call, Response<ResponseBody> response) {
                 if (response.isSuccessful()) {
-                    Toast.makeText(getContext(), "Вы откликнулись на задачу!", Toast.LENGTH_SHORT).show();
+                    String message = "Вы успешно взяли задание!";
+                    try {
+                        if (response.body() != null) {
+                            message = response.body().string();
+                        }
+                    } catch (Exception e) {
+                        e.printStackTrace();
+                    }
+                    Toast.makeText(getContext(), message, Toast.LENGTH_SHORT).show();
                     loadRequests();
                     navigateToTasks();
                 } else {
-                    Toast.makeText(getContext(), "Не удалось откликнуться", Toast.LENGTH_SHORT).show();
+                    String errorMsg = "Не удалось взять задание";
+                    try {
+                        if (response.errorBody() != null) {
+                            errorMsg = response.errorBody().string();
+                        }
+                    } catch (Exception e) {
+                        e.printStackTrace();
+                    }
+                    Toast.makeText(getContext(), errorMsg, Toast.LENGTH_LONG).show();
                 }
             }
 
             @Override
-            public void onFailure(Call<Void> call, Throwable t) {
+            public void onFailure(Call<ResponseBody> call, Throwable t) {
                 Toast.makeText(getContext(), "Ошибка: " + t.getMessage(), Toast.LENGTH_SHORT).show();
             }
         });

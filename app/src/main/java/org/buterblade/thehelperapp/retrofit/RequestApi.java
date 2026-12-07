@@ -4,6 +4,7 @@ import org.buterblade.thehelperapp.model.Request;
 
 import java.util.List;
 
+import okhttp3.ResponseBody;
 import retrofit2.Call;
 import retrofit2.http.Body;
 import retrofit2.http.DELETE;
@@ -29,4 +30,11 @@ public interface RequestApi {
 
     @PUT("/requests/edit/status/{id}")
     Call<Void> updateStatus(@Path("id") long id, @Query("status") String status);
+
+    @PUT("/requests/response-accept")
+    Call<ResponseBody> volunteerResponse(@Query("volunteer_id") long volunteerId,
+                                         @Query("request_id") long requestId);
+
+    @GET("/requests/get-status/{id}")
+    Call<String> getRequestStatus(@Path("id") long requestId);
 }

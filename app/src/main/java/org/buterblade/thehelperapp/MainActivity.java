@@ -2,6 +2,7 @@ package org.buterblade.thehelperapp;
 
 import android.os.Bundle;
 import android.view.View;
+import android.view.WindowInsets;
 
 import androidx.activity.EdgeToEdge;
 import androidx.annotation.NonNull;
@@ -101,10 +102,10 @@ public class MainActivity extends AppCompatActivity {
     }
 
     private void checkVolunteerStatus(UserEntityApi userApi, long userId) {
-        userApi.isVolunteerAvailable(userId).enqueue(new Callback<Boolean>() {
+        userApi.isVolunteer(userId).enqueue(new Callback<Boolean>() {
             @Override
             public void onResponse(Call<Boolean> call, Response<Boolean> response) {
-                isVolunteer = response.isSuccessful() && response.body() != null && response.body();
+                isVolunteer = response.body();
                 replaceFragment(isVolunteer ? new VolunteerHomeFragment(user) : new HomeFragment(user));
             }
 
@@ -116,10 +117,10 @@ public class MainActivity extends AppCompatActivity {
         });
     }
 
-    private void replaceFragment(Fragment fragment) {
+    private void replaceFragment(Fragment genericFragment) {
         FragmentManager fragmentManager = getSupportFragmentManager();
         FragmentTransaction fragmentTransaction = fragmentManager.beginTransaction();
-        fragmentTransaction.replace(R.id.frame_layout, fragment);
+        fragmentTransaction.replace(R.id.frame_layout, genericFragment);
         fragmentTransaction.commit();
     }
 }

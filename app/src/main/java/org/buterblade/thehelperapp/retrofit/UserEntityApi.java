@@ -47,6 +47,9 @@ public interface UserEntityApi {
     @GET("/volunteers/available/{id}")
     Call<Boolean> isVolunteerAvailable(@Path("id") long id);
 
+    @GET("/volunteers/get/{id}")
+    Call<Boolean> isVolunteer(@Path("id") long id);
+
     @GET("/volunteers/skills/{id}")
     Call<List<String>> getVolunteerSkills(@Path("id") long id);
 }

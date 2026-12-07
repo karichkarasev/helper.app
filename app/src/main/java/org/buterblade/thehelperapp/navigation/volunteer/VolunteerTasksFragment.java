@@ -87,7 +87,7 @@ public class VolunteerTasksFragment extends Fragment {
                         String status = r.getStatus();
                         if (status != null && (status.equalsIgnoreCase("В ПРОЦЕССЕ") || status.equalsIgnoreCase("IN_PROGRESS"))) {
                             active.add(r);
-                        } else if (status != null && (status.equalsIgnoreCase("ЗАКРЫТА") || status.equalsIgnoreCase("ВЫПОЛНЕНО") || status.equalsIgnoreCase("CLOSED"))) {
+                        } else if (status != null && (status.equalsIgnoreCase("ЗАКРЫТА") || status.equalsIgnoreCase("ВЫПОЛНЕНО") || status.equalsIgnoreCase("CLOSED") || status.equalsIgnoreCase("COMPLETED"))) {
                             history.add(r);
                         }
                     }
