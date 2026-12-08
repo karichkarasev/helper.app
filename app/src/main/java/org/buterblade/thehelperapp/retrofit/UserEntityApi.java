@@ -52,4 +52,7 @@ public interface UserEntityApi {
 
     @GET("/volunteers/skills/{id}")
     Call<List<String>> getVolunteerSkills(@Path("id") long id);
+
+    @GET("/volunteers/get-completed-tasks-count/{id}")
+    Call<Integer> getCompletedTasksCount(@Path("id") long id);
 }

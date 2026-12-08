@@ -39,6 +39,7 @@ public class VolunteerHomeFragment extends Fragment implements VolunteerRequests
     private RecyclerView rvRequests;
     private VolunteerRequestsAdapter adapter;
     private List<Request> allRequests = new ArrayList<>();
+    private Request activeTask = null;
     private TextView tvRequestsCount;
     private TextView chipAll, chipProducts, chipEducation, chipDistance;
     private int selectedCategoryFilter = -1; // -1 = All
@@ -70,9 +71,16 @@ public class VolunteerHomeFragment extends Fragment implements VolunteerRequests
         adapter = new VolunteerRequestsAdapter(new ArrayList<>(), this);
         rvRequests.setAdapter(adapter);
 
-        // Click active task banner -> navigate to tasks tab
+        // Click active task banner -> open detail screen or tasks tab
         view.findViewById(R.id.card_active_task).setOnClickListener(v -> {
-            navigateToTasks();
+            if (activeTask != null) {
+                getParentFragmentManager().beginTransaction()
+                        .replace(R.id.frame_layout, new VolunteerRequestDetailFragment(user, activeTask))
+                        .addToBackStack(null)
+                        .commit();
+            } else {
+                navigateToTasks();
+            }
         });
 
         // Filter chips listeners
@@ -130,7 +138,7 @@ public class VolunteerHomeFragment extends Fragment implements VolunteerRequests
 
     private void filterAndDisplayRequests() {
         List<Request> filtered = new ArrayList<>();
-        Request activeTask = null;
+        activeTask = null;
 
         for (Request r : allRequests) {
             String status = r.getStatus();
@@ -138,6 +146,7 @@ public class VolunteerHomeFragment extends Fragment implements VolunteerRequests
             if (isInProgress && activeTask == null) {
                 activeTask = r;
             }
+
             boolean isOpen = status == null || status.equalsIgnoreCase("OPEN") || status.equalsIgnoreCase("ОТКРЫТА") || status.equalsIgnoreCase("Открыто");
             if (isOpen) {
                 if (selectedCategoryFilter == -1 || r.getCategory_id() == selectedCategoryFilter) {
@@ -188,7 +197,7 @@ public class VolunteerHomeFragment extends Fragment implements VolunteerRequests
         RetrofitService retrofitService = new RetrofitService();
         RequestApi requestApi = retrofitService.getRetrofit().create(RequestApi.class);
 
-        requestApi.volunteerResponse(user.getId(), request.getId()).enqueue(new Callback<ResponseBody>() {
+        requestApi.volunteerResponseAccept(user.getId(), request.getId()).enqueue(new Callback<ResponseBody>() {
             @Override
             public void onResponse(Call<ResponseBody> call, Response<ResponseBody> response) {
                 if (response.isSuccessful()) {

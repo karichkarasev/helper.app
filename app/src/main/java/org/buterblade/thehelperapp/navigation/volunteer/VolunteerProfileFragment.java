@@ -1,9 +1,11 @@
 package org.buterblade.thehelperapp.navigation.volunteer;
 
+import android.content.Intent;
 import android.os.Bundle;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
+import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.TextView;
 import android.widget.Toast;
@@ -13,6 +15,7 @@ import androidx.annotation.Nullable;
 import androidx.fragment.app.Fragment;
 
 import org.buterblade.thehelperapp.R;
+import org.buterblade.thehelperapp.auth.LoginActivity;
 import org.buterblade.thehelperapp.model.UserEntity;
 import org.buterblade.thehelperapp.retrofit.RetrofitService;
 import org.buterblade.thehelperapp.retrofit.UserEntityApi;
@@ -49,11 +52,61 @@ public class VolunteerProfileFragment extends Fragment {
                 tvName.setText(user.getFirstName() + " " + (user.getSecondName() != null ? user.getSecondName() : ""));
             }
             loadSkills(view);
+            loadCompletedTasksCount(view);
         }
+
+        setupActionItem(view.findViewById(R.id.item_settings), R.drawable.ic_settings, R.string.action_settings);
+        setupActionItem(view.findViewById(R.id.item_support), R.drawable.ic_chat, R.string.action_support);
+        setupActionItem(view.findViewById(R.id.item_logout), R.drawable.ic_lock, R.string.action_logout);
 
         view.findViewById(R.id.btn_edit_profile).setOnClickListener(v -> {
             Toast.makeText(getContext(), "Редактирование профиля", Toast.LENGTH_SHORT).show();
         });
+
+        view.findViewById(R.id.item_settings).setOnClickListener(v -> {
+            Toast.makeText(getContext(), R.string.action_settings, Toast.LENGTH_SHORT).show();
+        });
+
+        view.findViewById(R.id.item_support).setOnClickListener(v -> {
+            Toast.makeText(getContext(), R.string.action_support, Toast.LENGTH_SHORT).show();
+        });
+
+        view.findViewById(R.id.item_logout).setOnClickListener(v -> {
+            Intent intent = new Intent(getActivity(), LoginActivity.class);
+            intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
+            startActivity(intent);
+        });
+    }
+
+    private void loadCompletedTasksCount(View view) {
+        if (user == null) return;
+        RetrofitService retrofitService = new RetrofitService();
+        UserEntityApi userApi = retrofitService.getRetrofit().create(UserEntityApi.class);
+
+        userApi.getCompletedTasksCount(user.getId()).enqueue(new Callback<Integer>() {
+            @Override
+            public void onResponse(Call<Integer> call, Response<Integer> response) {
+                if (response.isSuccessful() && response.body() != null) {
+                    TextView tvCount = view.findViewById(R.id.tv_completed_tasks_count);
+                    if (tvCount != null) {
+                        tvCount.setText(String.valueOf(response.body()));
+                    }
+                }
+            }
+
+            @Override
+            public void onFailure(Call<Integer> call, Throwable t) {
+                // ignore
+            }
+        });
+    }
+
+    private void setupActionItem(View itemView, int iconRes, int textRes) {
+        if (itemView == null) return;
+        ImageView icon = itemView.findViewById(R.id.iv_action_icon);
+        TextView text = itemView.findViewById(R.id.tv_action_name);
+        if (icon != null) icon.setImageResource(iconRes);
+        if (text != null) text.setText(textRes);
     }
 
     private void loadSkills(View view) {

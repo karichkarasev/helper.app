@@ -59,7 +59,14 @@ public class VolunteerTasksFragment extends Fragment {
         rvHistory.setLayoutManager(new LinearLayoutManager(getContext()));
 
         activeAdapter = new VolunteerRequestsAdapter(new ArrayList<>(), request -> {
-            Toast.makeText(getContext(), "Задача: " + request.getTitle(), Toast.LENGTH_SHORT).show();
+            if (user == null) {
+                Toast.makeText(getContext(), "Ошибка: пользователь не найден", Toast.LENGTH_SHORT).show();
+                return;
+            }
+            getParentFragmentManager().beginTransaction()
+                    .replace(R.id.frame_layout, new VolunteerRequestDetailFragment(user, request))
+                    .addToBackStack(null)
+                    .commit();
         });
         historyAdapter = new VolunteerRequestsAdapter(new ArrayList<>(), request -> {
             Toast.makeText(getContext(), "Завершённая задача: " + request.getTitle(), Toast.LENGTH_SHORT).show();

@@ -32,8 +32,16 @@ public interface RequestApi {
     Call<Void> updateStatus(@Path("id") long id, @Query("status") String status);
 
     @PUT("/requests/response-accept")
-    Call<ResponseBody> volunteerResponse(@Query("volunteer_id") long volunteerId,
-                                         @Query("request_id") long requestId);
+    Call<ResponseBody> volunteerResponseAccept(@Query("volunteer_id") long volunteerId,
+                                               @Query("request_id") long requestId);
+
+    @PUT("/requests/response-abort")
+    Call<ResponseBody> volunteerResponseAbort(@Query("volunteer_id") long volunteerId,
+                                                @Query("request_id") long requestId);
+
+    @PUT("/requests/response-complete")
+    Call<ResponseBody> volunteerResponseComplete(@Query("volunteer_id") long volunteerId,
+                                                   @Query("request_id") long requestId);
 
     @GET("/requests/get-status/{id}")
     Call<String> getRequestStatus(@Path("id") long requestId);
